@@ -334,7 +334,7 @@ __HSMW_HIGHLIGHT_TOKENS_TYPES=(
           builtin)
             style=builtin ;;
           function)
-            style=() ;;
+            style=function ;;
           command)
             style=command ;;
           hashed)
@@ -409,7 +409,7 @@ __HSMW_HIGHLIGHT_TOKENS_TYPES=(
           -hsmw-highlight-string
           already_added=1
           ;;
-        \$\*)
+        \$\'*)
           reply+=("$start_pos $end_pos ${HSMW_HIGHLIGHT_STYLES[dollar-quoted-argument]}")
           -hsmw-highlight-dollar-string
           already_added=1
@@ -469,7 +469,7 @@ __HSMW_HIGHLIGHT_TOKENS_TYPES=(
       (( next_word = 1 ))
     elif [[ $arg == "repeat" ]] && (( this_word & 1 )); then
       in_redirection=2
-      (( thisword = 3 ))
+      (( this_word = 3 ))
     fi
     start_pos=$end_pos
     (( in_redirection == 0 )) && (( this_word = next_word ))
